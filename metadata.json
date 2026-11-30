@@ -1,0 +1,10 @@
+{
+  "name": "CareBridge AI",
+  "description": "Voice-first Indian eldercare companion with automated keypad phone medication calls, regional language support, and family health tracking.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

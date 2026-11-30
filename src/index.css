@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #142423;
+    background-color: #f8f5ee;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0b5d5b;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.carebridge-canvas {
+  background-color: #f8f5ee;
+  background-image: radial-gradient(
+    ellipse 85% 55% at 12% 0%,
+    rgba(11, 93, 91, 0.055),
+    transparent 62%
+  ),
+  radial-gradient(
+    ellipse 65% 45% at 92% 10%,
+    rgba(196, 132, 45, 0.065),
+    transparent 58%
+  );
+}
+
+.carebridge-card {
+  background-color: #ffffff;
+  border: 1px solid #e4dccb;
+  box-shadow: 0 1px 2px rgba(20, 36, 35, 0.03), 0 8px 24px -16px rgba(20, 36, 35, 0.08);
+}
+
+@keyframes voice-ring-expand {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes voice-bar-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-ring {
+  animation: voice-ring-expand 1.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-voice-ring-delayed {
+  animation: voice-ring-expand 1.9s cubic-bezier(0.16, 1, 0.3, 1) 0.65s infinite;
+}
+
+.animate-voice-bar {
+  animation: voice-bar-bounce 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voice-ring,
+  .animate-voice-ring-delayed,
+  .animate-voice-bar {
+    animation: none;
+  }
+}
